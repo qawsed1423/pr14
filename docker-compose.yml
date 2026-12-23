@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: pass
+      POSTGRES_USER: user
+      POSTGRES_DB: notes
+    ports: ["5433:5432"]
+    command: postgres -c shared_preload_libraries=pg_stat_statements
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
